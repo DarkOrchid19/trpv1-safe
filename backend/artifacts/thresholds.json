@@ -1,0 +1,6 @@
+{
+  "default_threshold": 0.50,
+  "optimal_threshold": 0.59,
+  "applicability_domain_threshold": 0.35,
+  "borderline_domain_threshold": 0.25
+}

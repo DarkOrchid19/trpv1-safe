@@ -1,0 +1,8 @@
+{
+  "rocAuc": "0.9993",
+  "balancedAccuracy": "99.69%",
+  "mcc": "0.9539",
+  "scaffoldRocAuc": "0.8524",
+  "specificity": "100.0%",
+  "compounds": "3,095"
+}

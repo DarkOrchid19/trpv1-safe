@@ -22,14 +22,19 @@ MODEL_VERSION = "2.0.0"
 MODEL_STATUS = "Production"
 SCORE_LABEL = "Antagonist Probability"
 
-METRICS = {
+BENCHMARK_METRICS = {
     "rocAuc": "0.9993",
     "balancedAccuracy": "99.69%",
     "mcc": "0.9539",
     "scaffoldRocAuc": "0.8524",
     "specificity": "100.0%",
     "compounds": "3,095",
+    "cutoff": "Active ≤ 10 µM, Inactive ≥ 50 µM",
+    "models": ["ExtraTrees", "LightGBM", "XGBoost", "RandomForest", "Meta-Learner"],
 }
+
+METRICS = BENCHMARK_METRICS
+
 
 THRESHOLDS = {
     "default": 0.50,

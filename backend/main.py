@@ -28,23 +28,13 @@ from .schemas import (
 
 logger = logging.getLogger("trpv1_safe")
 
-prediction_service: PredictionService | None = None
-
-
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    global prediction_service
-    logger.info("Initializing SOTA TRPV1 Super-Ensemble service...")
-    prediction_service = PredictionService()
-    logger.info("TRPV1 Super-Ensemble service online.")
-    yield
+prediction_service: PredictionService = PredictionService()
 
 
 app = FastAPI(
     title="TRPV1-Safe API",
     description="SOTA in silico screening platform for Transient Receptor Potential Vanilloid 1 (TRPV1) antagonists.",
     version="1.0.0",
-    lifespan=lifespan,
 )
 
 app.add_middleware(

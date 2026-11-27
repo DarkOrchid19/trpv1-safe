@@ -58,14 +58,18 @@ export async function predictFromCompoundName(compoundName: string): Promise<Pre
 
 export async function fetchMetrics(): Promise<Metrics> {
   const fallback: Metrics = {
-    rocAuc: "0.9993",
-    balancedAccuracy: "99.69%",
-    mcc: "0.9539",
+    rocAuc: "0.8961",
     scaffoldRocAuc: "0.8524",
-    specificity: "100.0%",
+    scaffoldPrAuc: "0.9272",
+    randomPrAuc: "0.9520",
+    balancedAccuracy: "76.89%",
+    scaffoldAccuracy: "82.62%",
+    mcc: "0.5597",
+    randomMcc: "0.6178",
+    specificity: "60.65%",
     compounds: "3,095",
-    cutoff: "Active ≤ 10 µM, Inactive ≥ 50 µM",
-    models: ["ExtraTrees", "LightGBM", "XGBoost", "RandomForest", "Super-Ensemble"],
+    cutoff: "IC50 ≤ 1 µM (2,236 active | 859 inactive)",
+    models: ["ExtraTrees", "LightGBM", "XGBoost", "RandomForest", "Meta-Learner"],
   };
   try {
     const response = await fetch(`${API_BASE_URL}/metrics`, { cache: "no-store" });

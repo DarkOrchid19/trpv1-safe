@@ -31,9 +31,13 @@ export interface PredictionResult {
 
 export interface Metrics {
   rocAuc: string;
-  balancedAccuracy: string;
-  mcc: string;
   scaffoldRocAuc: string;
+  scaffoldPrAuc?: string;
+  randomPrAuc?: string;
+  balancedAccuracy: string;
+  scaffoldAccuracy?: string;
+  mcc: string;
+  randomMcc?: string;
   specificity: string;
   compounds: string;
   cutoff: string;

@@ -51,9 +51,13 @@ class CompoundPredictionResponse(PredictionResponse):
 
 class MetricsResponse(BaseModel):
     rocAuc: str
-    balancedAccuracy: str
-    mcc: str
     scaffoldRocAuc: str
+    scaffoldPrAuc: str
+    randomPrAuc: str
+    balancedAccuracy: str
+    scaffoldAccuracy: str
+    mcc: str
+    randomMcc: str
     specificity: str
     compounds: str
     cutoff: str

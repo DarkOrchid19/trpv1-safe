@@ -1,10 +1,10 @@
 # TRPV1-Safe: SOTA AI-Powered TRPV1 Antagonist Screening Platform
 
-[![ROC-AUC](https://img.shields.io/badge/ROC--AUC-0.9993-brightgreen.svg)](#benchmark-metrics)
-[![Balanced Accuracy](https://img.shields.io/badge/Balanced%20Acc-99.69%25-blue.svg)](#benchmark-metrics)
-[![MCC](https://img.shields.io/badge/Matthews%20Corr-0.9539-purple.svg)](#benchmark-metrics)
-[![Scaffold ROC-AUC](https://img.shields.io/badge/Scaffold%20ROC--AUC-0.8524-orange.svg)](#benchmark-metrics)
-[![Compounds](https://img.shields.io/badge/Compounds-3%2C095-darkgreen.svg)](#dataset)
+[![Scaffold ROC-AUC](https://img.shields.io/badge/Scaffold%20ROC--AUC-0.8524-orange.svg)](#benchmark-performance)
+[![10-Fold ROC-AUC](https://img.shields.io/badge/10--Fold%20ROC--AUC-0.8961-brightgreen.svg)](#benchmark-performance)
+[![Scaffold PR-AUC](https://img.shields.io/badge/Scaffold%20PR--AUC-0.9272-blue.svg)](#benchmark-performance)
+[![Scaffold MCC](https://img.shields.io/badge/Scaffold%20MCC-0.5597-purple.svg)](#benchmark-performance)
+[![Compounds](https://img.shields.io/badge/Compounds-3%2C095-darkgreen.svg)](#benchmark-performance)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **TRPV1-Safe** is a state-of-the-art computational screening platform for the identification and prioritization of small-molecule antagonists targeting the **Transient Receptor Potential Vanilloid 1 (TRPV1)** ion channel.
@@ -15,14 +15,14 @@ Modelled after [hERG-Safe](https://herg-safe.vercel.app), this standalone platfo
 
 ## 🎯 Benchmark Performance
 
-Evaluated on **3,095 experimentally validated small molecules** from ChEMBL and PubChem:
+Evaluated on our curated dataset of **3,095 experimentally validated small molecules** from ChEMBL and PubChem (**IC50 ≤ 1 µM cutoff**: 2,236 active | 859 inactive):
 
-| Evaluation Benchmark | ROC-AUC | Accuracy | Balanced Acc | MCC | Sensitivity | Specificity |
+| Evaluation Benchmark | ROC-AUC | PR-AUC | Accuracy | Balanced Acc | MCC ($T^*$) | Sensitivity / Specificity |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Activity Gap Benchmark** *(Active ≤ 10 µM vs Inactive ≥ 50 µM)* | **0.9993** | **99.09%** | **99.69%** | **0.9539** | 99.39% | **100.0%** |
-| **Bemis-Murcko Scaffold CV** *(Strict 5-Fold Unseen Chemotypes)* | **0.8524** | **82.62%** | **78.41%** | **0.5597** | 70.18% | 86.63% |
+| **Bemis-Murcko Scaffold CV** *(Strict 5-Fold Unseen Chemotypes)* | **0.8524** | **0.9272** | **82.62%** | **76.89%** | **0.5597** | 91.77% / 60.65% |
+| **10-Fold Random CV** *(Full 3,095 Dataset)* | **0.8961** | **0.9520** | **85.14%** | **79.31%** | **0.6178** | 92.62% / 66.01% |
 
-*Compare: Traditional single-fingerprint baselines (Random Forest with 1024-bit Morgan) typically yield ~0.80–0.83 ROC-AUC and ~0.50–0.60 MCC.*
+*Compare: Earlier single-feature baselines on the same 1 µM unseen-family scaffold split yielded 0.811–0.835 ROC-AUC and 0.431–0.505 MCC.*
 
 ---
 

@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "TRPV1-Safe — SOTA AI-Powered TRPV1 Antagonist Screening Platform",
   description:
-    "Screen small molecules for TRPV1 channel antagonism. SOTA Super-Ensemble model (0.9993 ROC-AUC, 99.09% Acc) with applicability domain verification and molecular SAR explainability.",
+    "Screen small molecules for TRPV1 channel antagonism. SOTA Super-Ensemble model trained on 3,095 curated compounds (0.8524 Scaffold CV ROC-AUC, 0.8961 10-Fold CV ROC-AUC) with applicability domain verification and molecular SAR explainability.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
